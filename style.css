@@ -1,0 +1,835 @@
+/* RESET E BASE */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+  color: #fff;
+  min-height: 100vh;
+  padding-bottom: 80px;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 5%;
+  background: rgba(0, 0, 0, 0.95);
+  border-bottom: 2px solid #00ff9c;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header h1 {
+  font-size: 1.8rem;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, #00ff9c, #00b8ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cart {
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.cart:hover {
+  transform: scale(1.1);
+}
+
+.cart span {
+  background: #00ff9c;
+  color: #000;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  margin-left: 5px;
+}
+
+/* GRID DE PRODUTOS */
+.container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+/* PRODUTO */
+.product {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 20px;
+  transition: all 0.4s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.product:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 35px rgba(0, 255, 156, 0.15);
+  border-color: #00ff9c;
+}
+
+/* IMAGEM DO PRODUTO */
+.image {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+
+.image img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.product:hover .image img {
+  transform: scale(1.05);
+}
+
+/* BADGE DE DESCONTO */
+.badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: linear-gradient(135deg, #ff3b3b, #ff6b6b);
+  color: white;
+  padding: 6px 15px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  z-index: 2;
+}
+
+/* TEXTO DO PRODUTO */
+.product h3 {
+  margin: 10px 0 5px;
+  font-size: 1.2rem;
+}
+
+.product p {
+  color: #aaa;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+  flex-grow: 1;
+}
+
+.product strong {
+  color: #00ff9c;
+  font-size: 1.3rem;
+  margin: 10px 0;
+  display: block;
+}
+
+/* BOTÕES */
+.btn-add {
+  background: linear-gradient(135deg, #00ff9c, #00b8ff);
+  color: #000;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 10px;
+}
+
+.btn-add:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(0, 255, 156, 0.3);
+}
+
+/* MODAL PRINCIPAL */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal.aberto {
+  display: flex;
+}
+
+.modal-content {
+  background: rgba(40, 40, 40, 0.98);
+  backdrop-filter: blur(20px);
+  border-radius: 25px;
+  padding: 30px;
+  width: 90%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid rgba(0, 255, 156, 0.3);
+  animation: slideUp 0.3s ease;
+  position: relative;
+}
+
+.close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: #aaa;
+  background: none;
+  border: none;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s;
+  z-index: 10;
+}
+
+.close:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* LISTA DO CARRINHO */
+#listaCarrinho {
+  list-style: none;
+  margin: 20px 0;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+#listaCarrinho li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 8px;
+}
+
+#listaCarrinho li img {
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  margin-right: 15px;
+}
+
+#listaCarrinho li span {
+  flex-grow: 1;
+}
+
+#listaCarrinho li .preco-item {
+  color: #00ff9c;
+  font-weight: bold;
+  margin: 0 15px;
+}
+
+#listaCarrinho li .btn-remover-item {
+  background: #ff3b3b;
+  border: none;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+#listaCarrinho li .btn-remover-item:hover {
+  background: #ff5555;
+}
+
+.total {
+  font-size: 1.3rem;
+  font-weight: bold;
+  text-align: right;
+  margin: 20px 0;
+  color: #00ff9c;
+}
+
+/* BOTÕES DO CARRINHO */
+.botoes-carrinho {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.botoes-carrinho button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 30px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.botoes-carrinho button:first-child {
+  background: #333;
+  color: white;
+}
+
+.botoes-carrinho button:first-child:hover {
+  background: #444;
+}
+
+.btn-pix {
+  background: linear-gradient(135deg, #00ff9c, #00b8ff);
+  color: black;
+}
+
+.btn-pix:hover {
+  transform: scale(1.05);
+}
+
+.btn-limpar {
+  background: linear-gradient(135deg, #ff3b3b, #ff6b6b);
+  color: white;
+}
+
+.btn-limpar:hover {
+  transform: scale(1.05);
+}
+
+/* MODAL PIX - ESTILO CORRETO */
+.modal-pix {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.98);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-pix.aberto {
+  display: flex;
+}
+
+.modal-pix.fechando {
+  animation: fadeOut 0.3s ease forwards;
+}
+
+.modal-pix-container {
+  background: rgba(40, 40, 40, 0.98);
+  backdrop-filter: blur(20px);
+  border-radius: 25px;
+  padding: 30px;
+  max-width: 450px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 2px solid #00ff9c;
+  position: relative;
+  animation: slideUp 0.3s ease;
+}
+
+.modal-pix-container.fechando {
+  animation: slideDown 0.3s ease forwards;
+}
+
+.btn-fechar-modal-pix {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 1.8rem;
+  cursor: pointer;
+  padding: 5px;
+  line-height: 1;
+  z-index: 10;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s;
+}
+
+.btn-fechar-modal-pix:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* SEÇÃO PIX */
+.pix-info {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 15px;
+  border-radius: 10px;
+  margin: 15px 0;
+}
+
+.qr-code {
+  width: 250px;
+  height: 250px;
+  margin: 20px auto;
+  display: block;
+  border: 10px solid white;
+  border-radius: 10px;
+  background: white;
+  padding: 5px;
+}
+
+textarea {
+  width: 100%;
+  padding: 15px;
+  margin: 10px 0;
+  background: rgba(0, 0, 0, 0.3);
+  color: white;
+  border: 1px solid rgba(0, 255, 156, 0.3);
+  border-radius: 10px;
+  resize: none;
+  font-family: monospace;
+  font-size: 0.9rem;
+}
+
+.botoes-pix {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.botoes-pix button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 30px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-copiar {
+  background: linear-gradient(135deg, #00ff9c, #00b8ff);
+  color: black;
+}
+
+.btn-copiar:hover {
+  transform: scale(1.05);
+}
+
+.btn-fechar {
+  background: linear-gradient(135deg, #666, #888);
+  color: white;
+}
+
+.btn-fechar:hover {
+  background: linear-gradient(135deg, #777, #999);
+}
+
+.info-pix {
+  font-size: 0.9rem;
+  color: #aaa;
+  text-align: center;
+  margin-top: 15px;
+}
+
+/* BOTÃO FLUTUANTE DO CARRINHO */
+#btnFlutuanteCarrinho {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: linear-gradient(135deg, #00ff9c, #00b8ff);
+  color: black;
+  border: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(0, 255, 156, 0.4);
+  z-index: 99;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#btnFlutuanteCarrinho:hover {
+  transform: scale(1.1);
+}
+
+#contadorFlutuante {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: #ff3b3b;
+  color: white;
+  font-size: 0.8rem;
+  padding: 3px 8px;
+  border-radius: 50%;
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 30px 20px;
+  background: rgba(0, 0, 0, 0.9);
+  margin-top: 50px;
+  border-top: 1px solid rgba(0, 255, 156, 0.2);
+}
+
+.footer a {
+  color: #00ff9c;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 0 15px;
+  }
+  
+  .header {
+    padding: 15px 20px;
+  }
+  
+  .header h1 {
+    font-size: 1.5rem;
+  }
+  
+  .modal-content, .modal-pix-container {
+    width: 95%;
+    padding: 20px;
+  }
+  
+  .botoes-carrinho, .botoes-pix {
+    flex-direction: column;
+  }
+  
+  .qr-code {
+    width: 200px;
+    height: 200px;
+  }
+  
+  #btnFlutuanteCarrinho {
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+  }
+}
+
+/* ANIMAÇÕES */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+
+/* ESTADO QUANDO MODAL ESTÁ ABERTO */
+body.modal-pix-aberto {
+  overflow: hidden;
+}
+
+body.modal-pix-aberto .header,
+body.modal-pix-aberto .container,
+body.modal-pix-aberto .footer {
+  filter: blur(3px);
+  pointer-events: none;
+}
+/* Adicione no final do seu style.css */
+
+/* Animações */
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Botão flutuante do carrinho */
+#btnFlutuanteCarrinho {
+  display: none; /* Será mostrado via JS quando houver itens */
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: linear-gradient(135deg, #00ff9c, #00b8ff);
+  color: black;
+  border: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(0, 255, 156, 0.4);
+  z-index: 99;
+  transition: all 0.3s;
+  align-items: center;
+  justify-content: center;
+}
+
+#btnFlutuanteCarrinho:hover {
+  transform: scale(1.1);
+}
+
+#contadorFlutuante {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: #ff3b3b;
+  color: white;
+  font-size: 0.8rem;
+  padding: 3px 8px;
+  border-radius: 50%;
+  min-width: 20px;
+  text-align: center;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.95);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+  animation: slideUp 0.3s ease;
+}
+
+/* Lista do carrinho */
+#listaCarrinho {
+  list-style: none;
+  margin: 20px 0;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+#listaCarrinho li {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 5px;
+}
+
+/* Botões dos modais */
+.botoes-carrinho, .botoes-pix {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.botoes-carrinho button, .botoes-pix button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 30px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.botoes-carrinho button:first-child {
+  background: #333;
+  color: white;
+}
+
+.botoes-carrinho button:first-child:hover {
+  background: #444;
+}
+
+.btn-pix {
+  background: linear-gradient(135deg, #00ff9c, #00b8ff);
+  color: black;
+}
+
+.btn-pix:hover {
+  transform: scale(1.05);
+}
+
+.btn-limpar {
+  background: linear-gradient(135deg, #ff3b3b, #ff6b6b);
+  color: white;
+}
+
+.btn-limpar:hover {
+  transform: scale(1.05);
+}
+
+.btn-copiar {
+  background: linear-gradient(135deg, #00ff9c, #00b8ff);
+  color: black;
+}
+
+.btn-fechar {
+  background: #666;
+  color: white;
+}
+
+.btn-fechar:hover {
+  background: #777;
+}
+
+/* QR Code */
+.qr-code {
+  width: 250px;
+  height: 250px;
+  margin: 20px auto;
+  display: block;
+  border: 10px solid white;
+  border-radius: 10px;
+  background: white;
+  padding: 5px;
+}
+
+textarea {
+  width: 100%;
+  padding: 15px;
+  margin: 10px 0;
+  background: rgba(0,0,0,0.3);
+  color: white;
+  border: 1px solid rgba(0,255,156,0.3);
+  border-radius: 10px;
+  resize: none;
+  font-family: monospace;
+  font-size: 0.9rem;
+}
+
+.pix-info {
+  background: rgba(0,255,156,0.1);
+  padding: 15px;
+  border-radius: 10px;
+  margin: 15px 0;
+}
+
+.info-pix {
+  font-size: 0.9rem;
+  color: #aaa;
+  text-align: center;
+  margin-top: 15px;
+}
+
+.total {
+  font-size: 1.3rem;
+  font-weight: bold;
+  text-align: right;
+  margin: 20px 0;
+  color: #00ff9c;
+}
+
+.whatsapp-float {
+  position: fixed;
+  bottom: 100px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 12px rgba(0,0,0,0.4);
+  z-index: 999;
+  transition: transform 0.3s ease;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+}
+
+.whatsapp-float img {
+  width: 35px;
+  height: 35px;
+}
+
+.whatsapp-float {
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXO WEAR - Loja de Roupas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <h1>NEXO WEAR</h1>
+  <a href="https://wa.me/5563999145241?text=Olá,%20quero%20comprar%20uma%20camiseta"
+   class="whatsapp-float"
+   target="_blank">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+</a>
+  <div class="cart">
+    🛒 <span id="cartCount">0</span>   
+  </div>
+</header>
+
+<main class="container">
+  <!-- PRODUTO 1 -->
+  <div class="product" data-product='{"nome":"Camiseta Oversized","descricao":"Algodão premium, caimento moderno.","preco":79.90,"imagem":"https://images.unsplash.com/photo-1520975916090-3105956dac38"}'>
+    <div class="image">
+      <span class="badge">-20%</span>
+      <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38" alt="Camiseta Oversized">
+    </div>
+    <h3>Camiseta Oversized</h3>
+    <p>Streetwear premium</p>
+    <strong>R$ 79,90</strong>
+    <button class="btn-add" onclick="addCarrinho('Camiseta Oversized', 79.90, 'https://images.unsplash.com/photo-1520975916090-3105956dac38')">Adicionar</button>
+  </div>
+
+  <!-- PRODUTO 2 -->
+  <div class="product" data-product='{"nome":"Camisa Social","descricao":"100% Algodão, corte elegante.","preco":129.90,"imagem":"https://images.unsplash.com/photo-1503342217505-b0a15ec3261c"}'>
+    <div class="image">
+      <span class="badge">-30%</span>
+      <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c" alt="Camisa Social">
+    </div>
+    <h3>Camisa Estampada</h3>
+    <p>100% Algodão</p>
+    <strong>R$ 69,90</strong>
+    <button class="btn-add" onclick="addCarrinho('Camisa Social', 129.90, 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c')">Adicionar</button>
+  </div>
+
+  <!-- PRODUTO 3 -->
+  <div class="product" data-product='{"nome":"Moletom Street","descricao":"Moletom grosso, ideal para o frio.","preco":149.90,"imagem":"https://images.unsplash.com/photo-1542060748-10c28b62716f"}'>
+    <div class="image">
+      <span class="badge">Novo</span>
+      <img src="https://images.unsplash.com/photo-1542060748-10c28b62716f" alt="Moletom Street">
+    </div>
+    <h3>Moletom Street</h3>
+    <p>Conforto e estilo</p>
+    <strong>R$ 149,90</strong>
+    <button class="btn-add" onclick="addCarrinho('Moletom Street', 149.90, 'https://images.unsplash.com/photo-1542060748-10c28b62716f')">Adicionar</button>
+  </div>
+</main>
+
+<!-- MODAL DO CARRINHO -->
+<div id="modalCarrinho" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="fecharCarrinho()">✖</span>
+    <h2>🛒 Seu Carrinho</h2>
+    <ul id="listaCarrinho"></ul>
+    <p class="total">Total: R$ <span id="totalCarrinho">0.00</span></p>
+    <div class="botoes-carrinho">
+      <button onclick="fecharCarrinho()">Continuar Comprando</button>
+      <button onclick="gerarPixReal()" class="btn-pix">💰 Pagar com PIX</button>
+      <button onclick="limparCarrinho()" class="btn-limpar">🗑️ Limpar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DO PIX -->
+<div id="modalPix" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="fecharModalPix()">✖</span>
+    <h2>💸 Pagamento via PIX</h2>
+    <div class="pix-info">
+      <p><strong>Valor:</strong> R$ <span id="valorPix">0.00</span></p>
+      <p><strong>Vencimento:</strong> <span id="vencimentoPix">24 horas</span></p>
+    </div>
+    <img id="qrPixReal" class="qr-code" alt="QR Code PIX">
+    <p><strong>Código PIX:</strong></p>
+    <textarea id="codigoPixReal" readonly></textarea>
+    <div class="botoes-pix">
+      <button onclick="copiarCodigoPix()" class="btn-copiar">📋 Copiar Código</button>
+      <button onclick="fecharModalPix()" class="btn-fechar">Fechar</button>
+    </div>
+    <p class="info-pix">Copie o código no seu app bancário.</p>
+  </div><!-- Dentro do modal PIX, adicione após os botões existentes: -->
+<div class="botoes-pix">
+  <button onclick="copiarCodigoPix()" class="btn-copiar">📋 Copiar Código</button>
+  <button onclick="enviarWhatsApp()" class="btn-whatsapp" style="background: #25D366; color: white;">📱 Enviar Comprovante</button>
+  <button onclick="fecharModalPix()" class="btn-fechar">Fechar</button>
+</div>
+</div>
+
+<!-- BOTÃO FLUTUANTE DO CARRINHO -->
+<button id="btnFlutuanteCarrinho" onclick="abrirCarrinho()">
+  🛒 <span id="contadorFlutuante">0</span>
+</button>
+
+<footer class="footer">
+  <p>© 2024 NEXO WEAR - Todos os direitos reservados</p>
+  <p> </p><a href="https://wa.me/5563999145241" target="_blank"></a></p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
